@@ -35,7 +35,6 @@
         La imagen es obligatoria
       </mat-error>
     </mat-form-field>
-    <!-- Vista previa -->
 <div class="image-preview" *ngIf="imagePreview">
   <img [src]="imagePreview" alt="Vista previa" />
 </div>
@@ -43,9 +42,10 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
+    
     <button mat-button (click)="onNoClick()">Cancelar</button>
     <button mat-raised-button color="primary" type="submit" [disabled]="formData.invalid">
-      Guardar
+      @if(state >0){Actualizar}@else{Guardar}
     </button>
   </mat-dialog-actions>
 </form>

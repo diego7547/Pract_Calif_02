@@ -1,18 +1,13 @@
 export const DATANAVBAR = [
     {
-        label:"Productos",
+        label:"Registros",
         icon:"pie_chart",
         path:"/pages/productos"
     },
     {
-        label:"Registros",
+        label:"Reportes",
         icon:"business",
         path:"/pages/reporte"
-    },
-    {
-        label:"Informacion",
-        icon:"timeline",
-        path:"/pages/horario"
     },
     
 ]

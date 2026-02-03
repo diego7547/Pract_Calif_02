@@ -7,7 +7,7 @@ import products from '../../../core/utils/Products.json';
 import { MatDialog } from '@angular/material/dialog';
 import { ProductosModel } from './productos-model/productos-model';
 import { ProductosService } from '../../../core/service/productos/productos-service';
-
+import Swal from 'sweetalert2';
 
 interface Producto {
   id: number;
@@ -76,20 +76,65 @@ export class Productos   implements AfterViewInit {
 
   }
 
-  eliminar(producto: Producto) {}
+  eliminar(producto: any) {
+ Swal.fire({
+    title: '¿Eliminar producto?',
+    text: 'Esta acción no se puede deshacer',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar',
+    confirmButtonColor: '#d33',
+  }).then((result) => {
+
+    if (result.isConfirmed) {
+
+      // 👉 aquí llamas a tu servicio
+      this.productosService.delete(producto.id).subscribe(() => {
+
+        Swal.fire({
+          title: 'Eliminado',
+          text: 'El producto fue eliminado correctamente',
+          icon: 'success',
+          timer: 1500,
+          showConfirmButton: false
+        });
+
+       this.isLoadingResults = true;
+   this.productosService.findAll().subscribe({
+    next: (data:any) => {
+      this.tableDisplayColumns = this.columnsHorario.map(c => c.def);
+      this.tableDisplayColumns.push('actions');
+      this.productos = new MatTableDataSource(this.isLoading(data.products));
+      this.productos.paginator = this.paginator;
+      this.isLoadingResults = true;
+      this.productos.sort = this.sort;
+    },
+    error: () => {
+      this.isLoadingResults = false;
+    }
+  });
+
+
+      });
+
+    }
+
+  });
+  }
 
   edit(producto: Producto) {
     const dialogRef = this.dialog.open(ProductosModel,{
-      data: {producto},
+      data: {producto,state:1},
     });
   }
 
    openDialog() {
-    const dialogRef = this.dialog.open(ProductosModel);
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(`Dialog result: ${result}`);
+    const dialogRef = this.dialog.open(ProductosModel,{
+      data:{state:0}
     });
+
+    
   }
 
   

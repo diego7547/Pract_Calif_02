@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReportesRoutingModule } from './reportes-routing-module';
 import { Reportes } from './reportes';
-
+import { NgChartsModule } from 'ng2-charts';
 
 
 @NgModule({
@@ -11,7 +11,8 @@ import { Reportes } from './reportes';
   ],
   imports: [
     CommonModule,
-    ReportesRoutingModule
+    ReportesRoutingModule,
+    NgChartsModule 
   ]
 })
 export class ReportesModule { }
