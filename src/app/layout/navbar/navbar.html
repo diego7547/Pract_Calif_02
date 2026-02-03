@@ -1,0 +1,16 @@
+<div class="container sidenav ">
+    <div class="logo-container ">
+        <button class="button-img" routerLink="/pages/dashboard">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.f339Mfff1xtyBJelmSCekQHaEO?rs=1&pid=ImgDetMain&o=7&rm=3"  width="200px">
+        </button>
+    </div>
+    <ul class="nav-items">
+        <li class="nav-items-link" *ngFor="let data of navData">
+           <button class="nav-button" [routerLink]="[data.path]">
+                <mat-icon class="nav-icon">{{ data.icon }}</mat-icon>
+                 <span class="nav-text">{{ data.label }}</span>
+            </button>
+        </li>
+
+    </ul>
+</div>

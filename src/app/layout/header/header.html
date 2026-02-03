@@ -1,0 +1,38 @@
+<mat-toolbar>
+  <div class="row vw-100">
+    <div class="col-1 button-navbar">
+      <button
+        mat-icon-button
+        *ngIf="sidenav.mode === 'side'"
+        (click)="sidenav.toggle()"
+      >
+        <mat-icon *ngIf="!sidenav.opened"> menu </mat-icon>
+        <mat-icon *ngIf="sidenav.opened"> close </mat-icon>
+      </button>
+
+      <button
+        mat-icon-button
+        *ngIf="sidenav.mode === 'over'"
+        (click)="sidenav.toggle()"
+      >
+        <mat-icon *ngIf="!sidenav.opened"> menu </mat-icon>
+        <mat-icon *ngIf="sidenav.opened"> close </mat-icon>
+      </button>
+    </div>
+     <div class="col button-info">
+    
+      
+      <div class="button-group ">
+        <button mat-icon-button [matMenuTriggerFor]="menu" >
+          <mat-icon  class="text-white" >account_circle</mat-icon>
+      </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="cerrarSesion()">
+              <mat-icon>logout</mat-icon>
+              <span>Cerrar Sesion</span>
+          </button>
+        </mat-menu>
+      </div>
+    </div> 
+  </div>
+</mat-toolbar>
