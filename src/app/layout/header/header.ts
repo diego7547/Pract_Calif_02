@@ -12,7 +12,8 @@ export class Header {
  @Input()
   sidenav!:MatSidenav;
   cerrarSesion(){
-    // Redirige al usuario a la página de inicio de sesión
+    localStorage.clear();
+    this.router.navigate(['/login']);
     
     
   }
